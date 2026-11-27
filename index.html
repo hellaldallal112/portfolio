@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Selma Aurel Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a personal portfolio, hushed and luxurious
+   IDEA a jeweller's vitrine at night: brass dust that gathers into an object as you scroll ("from chaos to clarity")
+   PICTURE full-bleed canvas of brass particles, scroll-scrubbed: dust -> sphere -> ring
+   COLOUR deep emerald ground, brass and pale gold accents, ivory ink
+   TYPE Cormorant Garamond 500 + Manrope
+   LAYOUT sticky hero full-bleed, title bottom-left, object right; on phone object top, text bottom */
+:root{color-scheme:dark;--bg:#04150f;--bg2:#072219;--panel:#0a2a20;--line:rgba(201,164,92,.24);--ink:#efe7d6;--mute:#b7af9c;--brass:#c9a45c;--brass2:#ead19b;--emer:#2aa57a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img,svg{max-width:100%;display:block}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+p{margin:0}
+:focus-visible{outline:2px solid var(--brass2);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(64px,9vw,128px) max(5vw,16px)}
+.bar{position:fixed;top:0;left:0;height:2px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--emer),var(--brass2));z-index:60}
+nav{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;gap:20px;padding:16px max(5vw,16px);transition:background .3s,backdrop-filter .3s}
+nav.solid{background:rgba(4,21,15,.72);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.logo{font:600 26px/1 "Cormorant Garamond",serif;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo i{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--brass);display:grid;place-items:center}
+.logo i::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--brass2)}
+.links{display:flex;gap:26px;margin-left:auto;font-size:15px}
+.links a{text-decoration:none;color:var(--mute);transition:color .2s}
+.links a:hover{color:var(--ink)}
+.lang{display:flex;border:1px solid var(--line);border-radius:99px;padding:3px}
+.lang button{font:600 13px Manrope,sans-serif;color:var(--mute);background:none;border:0;border-radius:99px;padding:8px 11px;cursor:pointer;min-height:36px}
+.lang button[aria-pressed=true]{background:var(--brass);color:#1b1407}
+.btn{display:inline-flex;align-items:center;gap:10px;font:600 15px Manrope,sans-serif;text-decoration:none;color:#1b1407;background:var(--brass);border:0;border-radius:99px;padding:12px 14px 12px 20px;min-height:46px;cursor:pointer;transition:background .25s,transform .25s}
+.btn span{width:24px;height:24px;border-radius:50%;background:#1b1407;color:var(--brass2);display:grid;place-items:center;font-size:13px;transition:transform .25s}
+.btn:hover{background:var(--brass2)}
+.btn:hover span{transform:rotate(-45deg)}
+.btn.ghost{background:none;color:var(--ink);border:1px solid var(--line)}
+.btn.ghost span{background:var(--brass);color:#1b1407}
+/* hero */
+.hero{height:330vh;position:relative}
+.stage{position:sticky;top:0;height:100svh;overflow:hidden;background:radial-gradient(60% 70% at 64% 45%,#0e3b2c 0%,#06231a 45%,var(--bg) 80%)}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%}
+.grain{position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 120%,rgba(0,0,0,.55),transparent 60%);pointer-events:none}
+.pan{position:absolute;left:max(5vw,16px);right:max(5vw,16px);bottom:clamp(84px,13vh,140px);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:32px;align-items:end;pointer-events:none;transition:opacity .15s linear}
+.pan>*{pointer-events:auto}
+.pan .hi{font-size:clamp(17px,1.6vw,21px);color:var(--brass2);font-family:"Cormorant Garamond",serif;font-style:italic;margin-bottom:6px}
+.pan h1,.pan h2{font-size:clamp(54px,9vw,132px);line-height:.95}
+.pan h2{font-size:clamp(44px,6.4vw,92px)}
+.pan .side{max-width:360px;justify-self:end;font-size:16px;color:var(--mute)}
+.pan .side strong{display:block;color:var(--ink);font:500 clamp(24px,2.4vw,32px)/1.1 "Cormorant Garamond",serif;margin-bottom:10px}
+.pan .side .btn{margin-top:20px}
+.pan.solo{grid-template-columns:minmax(0,min(620px,100%))}
+.pan.solo .side{justify-self:start}
+.skills{position:absolute;left:max(5vw,16px);right:max(5vw,16px);bottom:28px;display:flex;flex-wrap:wrap;gap:8px 28px;font-size:14px;color:var(--mute);border-top:1px solid var(--line);padding-top:16px}
+.skills li{list-style:none;display:flex;align-items:center;gap:9px}
+.skills li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--brass)}
+.skills ul{display:contents}
+.hint{position:absolute;right:max(5vw,16px);bottom:28px;font-size:13px;color:var(--mute);display:flex;align-items:center;gap:10px}
+.hint i{width:1px;height:28px;background:linear-gradient(var(--brass),transparent);animation:hint 1.8s ease-in-out infinite}
+@keyframes hint{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+/* sections */
+.kick{font:italic 500 21px "Cormorant Garamond",serif;color:var(--brass2);margin-bottom:14px}
+.h2{font-size:clamp(38px,5vw,64px)}
+.about{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:start}
+.about .txt{display:grid;gap:18px;color:var(--mute);font-size:17px;padding-top:12px}
+.about .txt b{color:var(--ink);font-weight:600}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.tools span{border:1px solid var(--line);border-radius:99px;padding:7px 14px;font-size:14px;color:var(--ink)}
+.marq{overflow:hidden;border-block:1px solid var(--line);padding:22px 0;background:var(--bg2)}
+.marq div{display:flex;gap:48px;width:max-content;animation:mq 38s linear infinite;font:500 clamp(30px,4vw,52px)/1 "Cormorant Garamond",serif;white-space:nowrap}
+.marq em{color:var(--brass);font-style:italic}
+@keyframes mq{to{transform:translateX(-50%)}}
+.workhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px;margin-bottom:36px}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.filters button{font:600 14px Manrope,sans-serif;color:var(--mute);background:none;border:1px solid var(--line);border-radius:99px;padding:10px 18px;min-height:44px;cursor:pointer;transition:all .2s}
+.filters button:hover{color:var(--ink);border-color:var(--brass)}
+.filters button[aria-pressed=true]{background:var(--brass);color:#1b1407;border-color:var(--brass)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:border-color .3s,transform .4s cubic-bezier(.2,.7,.2,1)}
+.card:hover{border-color:var(--brass);transform:translateY(-4px)}
+.card .art{aspect-ratio:4/3;overflow:hidden;position:relative}
+.card .art svg{width:100%;height:100%;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.card:hover .art svg{transform:scale(1.05)}
+.card .meta{padding:18px 20px 22px;display:grid;gap:6px}
+.card h3{font-size:28px}
+.card .row{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--brass2)}
+.card p{color:var(--mute);font-size:15px}
+.card.hide{display:none}
+.sample{font-size:13px;color:var(--mute);margin-top:22px}
+.stats{background:var(--bg2);border-block:1px solid var(--line)}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:40px}
+.nums div{border-top:1px solid var(--line);padding-top:18px}
+.nums b{display:block;font:500 clamp(52px,6.5vw,88px)/1 "Cormorant Garamond",serif;color:var(--brass2);white-space:nowrap}
+.nums span{color:var(--mute);font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin-top:44px;position:relative}
+.step{border:1px solid var(--line);border-radius:18px;padding:24px;background:linear-gradient(180deg,var(--panel),transparent);display:grid;gap:12px;align-content:start}
+.step svg{width:48px;height:48px}
+.step h3{font-size:30px}
+.step p{color:var(--mute);font-size:15px}
+.step small{color:var(--brass2);font-size:13px}
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:start}
+.contact .h2{font-size:clamp(44px,6vw,84px)}
+.mail{font:500 clamp(22px,2.4vw,30px) "Cormorant Garamond",serif;color:var(--brass2);margin-top:24px;overflow-wrap:anywhere}
+.soc{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px 20px;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:clamp(20px,3vw,34px)}
+.f{display:grid;gap:7px}
+.f.full{grid-column:1/-1}
+label{font-size:14px;color:var(--mute)}
+input,select,textarea{font:16px Manrope,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:13px 14px;min-height:48px;width:100%;transition:border-color .2s}
+input:focus,select:focus,textarea:focus{border-color:var(--brass);outline:none;box-shadow:0 0 0 3px rgba(201,164,92,.2)}
+textarea{min-height:120px;resize:vertical}
+.err{color:#f0a58e;font-size:13px;min-height:0}
+form .btn{justify-self:start}
+.status{grid-column:1/-1;font-size:14px;color:var(--brass2);min-height:1.2em}
+footer{border-top:1px solid var(--line);padding:56px max(5vw,16px) 32px}
+.foot{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:32px}
+.foot h4{margin:0 0 12px;font-size:14px;color:var(--brass2);font-weight:600}
+.foot ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:15px;color:var(--mute)}
+.foot ul a{text-decoration:none}
+.foot ul a:hover{color:var(--ink)}
+.foot p{color:var(--mute);font-size:15px;margin-top:12px;max-width:300px}
+.copy{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:48px;padding-top:20px;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
+.copy a{text-decoration:none}
+.rv{transition:transform 1s cubic-bezier(.2,.7,.2,1),opacity 1s}
+.js .rv.off{transform:translateY(34px);opacity:.25}
+.cur{position:fixed;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border:1px solid var(--brass);border-radius:50%;pointer-events:none;z-index:99;transition:width .25s,height .25s,margin .25s,background .25s;display:none}
+.cur.big{width:70px;height:70px;margin:-35px 0 0 -35px;background:rgba(201,164,92,.12)}
+@media (pointer:fine){.cur{display:block}}
+@media(max-width:960px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.steps,.nums{grid-template-columns:repeat(2,minmax(0,1fr))}.foot{grid-template-columns:repeat(2,minmax(0,1fr))}.links{display:none}.lang{margin-left:auto}}
+@media(max-width:720px){.about,.contact{grid-template-columns:minmax(0,1fr)}.pan{grid-template-columns:minmax(0,1fr);gap:16px;bottom:120px}.pan .side{justify-self:start}.hint{display:none}}
+@media(max-width:600px){nav .btn{display:none}.hero{height:280vh}.grid,.steps{grid-template-columns:minmax(0,1fr)}form{grid-template-columns:minmax(0,1fr)}.skills{font-size:13px;gap:6px 16px}.pan .side p{display:none}.pan .side strong{font-size:22px}}
+@media(prefers-reduced-motion:reduce){.marq div,.hint i{animation:none}.js .rv.off{transform:none;opacity:1}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="bar" id="bar"></div>
+<div class="cur" id="cur"></div>
+
+<nav id="nav" aria-label="Principale">
+  <a class="logo" href="#top"><i></i>Aurel</a>
+  <div class="links">
+    <a href="#about" data-i="nav1">À propos</a>
+    <a href="#work" data-i="nav2">Projets</a>
+    <a href="#method" data-i="nav3">Méthode</a>
+    <a href="#contact" data-i="nav4">Contact</a>
+  </div>
+  <div class="lang" role="group" aria-label="Langue / Language">
+    <button type="button" id="lfr" aria-pressed="true">FR</button>
+    <button type="button" id="len" aria-pressed="false">EN</button>
+  </div>
+  <a class="btn" href="#contact"><b data-i="cta">Me contacter</b><span aria-hidden="true">→</span></a>
+</nav>
+
+<main id="top">
+<section class="hero" id="hero" aria-label="Introduction">
+  <div class="stage">
+    <canvas id="cv" aria-hidden="true"></canvas>
+    <div class="grain"></div>
+
+    <div class="pan" data-c="0">
+      <div><p class="hi" data-i="h1a">Bonjour, je suis Selma Aurel</p><h1 data-i="h1b">Designer<br>UI/UX</h1></div>
+      <div class="side"><strong data-i="h1c">Le bon design se fait oublier.</strong><p data-i="h1d">Je transforme des parcours complexes en interfaces claires, utiles et agréables à vivre.</p></div>
+    </div>
+    <div class="pan solo" data-c=".5" style="opacity:0">
+      <div><p class="hi" data-i="h2a">Derrière chaque écran</p><h2 data-i="h2b">Façonner des expériences qui simplifient la vie</h2></div>
+      <div class="side"><p data-i="h2c">Recherche, structure, détail : chaque pixel répond à un vrai besoin d'utilisateur.</p></div>
+    </div>
+    <div class="pan solo" data-c="1" style="opacity:0">
+      <div><p class="hi" data-i="h3a">Ma façon de travailler</p><h2 data-i="h3b">Du chaos<br>à la clarté</h2></div>
+      <div class="side"><p data-i="h3c">Comme cette poussière de lumière, les idées dispersées trouvent leur forme.</p><a class="btn" href="#work"><b data-i="h3d">Voir les projets</b><span aria-hidden="true">→</span></a></div>
+    </div>
+
+    <div class="skills"><ul>
+      <li data-i="s1">Recherche utilisateur</li><li data-i="s2">Design d'interface</li><li data-i="s3">Design system</li><li data-i="s4">Prototypage</li>
+    </ul></div>
+    <div class="hint" aria-hidden="true"><span data-i="scroll">Faites défiler</span><i></i></div>
+  </div>
+</section>
+
+<section class="band" id="about">
+  <div class="wrap about">
+    <div class="rv"><p class="kick" data-i="a0">À propos</p><h2 class="h2" data-i="a1">Je conçois des interfaces calmes pour des produits ambitieux.</h2></div>
+    <div class="txt rv">
+      <p data-i="a2">Depuis neuf ans, j'accompagne <b>startups et grandes marques</b> de l'idée au produit livré : entretiens utilisateurs, architecture de l'information, interfaces et design systems.</p>
+      <p data-i="a3">Je travaille main dans la main avec les équipes produit et développement, pour que ce qui est dessiné soit exactement ce qui est livré.</p>
+      <div class="tools"><span>Figma</span><span>FigJam</span><span>Framer</span><span>ProtoPie</span><span>Maze</span><span>Notion</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="marq" aria-hidden="true"><div id="mq"></div></div>
+
+<section class="band" id="work">
+  <div class="wrap">
+    <div class="workhead rv">
+      <div><p class="kick" data-i="w0">Sélection de travaux</p><h2 class="h2" data-i="w1">Projets récents</h2></div>
+      <div class="filters" role="group" aria-label="Filtrer les projets" id="filters"></div>
+    </div>
+    <div class="grid" id="grid"></div>
+    <p class="sample" data-i="w2">Projets et chiffres d'exemple, à remplacer par les vôtres.</p>
+  </div>
+</section>
+
+<section class="band stats" aria-label="Chiffres">
+  <div class="wrap">
+    <p class="kick rv" data-i="n0">En quelques chiffres</p>
+    <h2 class="h2 rv" data-i="n1">Des produits utilisés chaque jour</h2>
+    <div class="nums">
+      <div class="rv"><b data-n="9">0</b><span data-i="n2">ans d'expérience</span></div>
+      <div class="rv"><b data-n="48">0</b><span data-i="n3">produits livrés</span></div>
+      <div class="rv"><b data-n="3.2" data-s=" M">0</b><span data-i="n4">utilisateurs touchés</span></div>
+      <div class="rv"><b data-n="4.9" data-s="/5">0</b><span data-i="n5">note moyenne des clients</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="method">
+  <div class="wrap">
+    <p class="kick rv" data-i="m0">Méthode</p>
+    <h2 class="h2 rv" data-i="m1">Quatre temps, un seul fil</h2>
+    <div class="steps" id="steps"></div>
+  </div>
+</section>
+
+<section class="band" id="contact" style="background:var(--bg2);border-top:1px solid var(--line)">
+  <div class="wrap contact">
+    <div class="rv">
+      <p class="kick" data-i="c0">Contact</p>
+      <h2 class="h2" data-i="c1">Prêt·e à donner vie à votre produit ?</h2>
+      <p class="mail">bonjour@selma-aurel.design</p>
+      <div class="soc"><a class="btn ghost" href="https://www.linkedin.com/">LinkedIn<span aria-hidden="true">↗</span></a><a class="btn ghost" href="https://dribbble.com/">Dribbble<span aria-hidden="true">↗</span></a><a class="btn ghost" href="https://www.behance.net/">Behance<span aria-hidden="true">↗</span></a></div>
+    </div>
+    <form id="form" class="rv" novalidate>
+      <div class="f"><label for="fn" data-i="f1">Votre nom</label><input id="fn" name="name" autocomplete="name" required><span class="err" id="e-fn"></span></div>
+      <div class="f"><label for="fe" data-i="f2">Votre e-mail</label><input id="fe" name="email" type="email" autocomplete="email" required><span class="err" id="e-fe"></span></div>
+      <div class="f"><label for="ft" data-i="f3">Type de projet</label><select id="ft" name="type"><option data-i="o1">Application mobile</option><option data-i="o2">Site ou plateforme web</option><option data-i="o3">Design system</option><option data-i="o4">Audit UX</option></select></div>
+      <div class="f"><label for="fb" data-i="f4">Budget estimé</label><select id="fb" name="budget"><option>&lt; 5 000 €</option><option>5 000 – 15 000 €</option><option>15 000 – 40 000 €</option><option>&gt; 40 000 €</option></select></div>
+      <div class="f full"><label for="fm" data-i="f5">Parlez-moi de votre projet</label><textarea id="fm" name="msg" required></textarea><span class="err" id="e-fm"></span></div>
+      <button class="btn" type="submit"><b data-i="f6">Envoyer la demande</b><span aria-hidden="true">→</span></button>
+      <p class="status" id="status" role="status"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div><a class="logo" href="#top"><i></i>Aurel</a><p data-i="ft1">Designer UI/UX indépendante. Interfaces claires pour produits ambitieux, depuis Alger et partout ailleurs.</p></div>
+      <div><h4 data-i="ft2">Navigation</h4><ul><li><a href="#about" data-i="nav1">À propos</a></li><li><a href="#work" data-i="nav2">Projets</a></li><li><a href="#method" data-i="nav3">Méthode</a></li><li><a href="#contact" data-i="nav4">Contact</a></li></ul></div>
+      <div><h4 data-i="ft3">Réseaux</h4><ul><li><a href="https://www.linkedin.com/">LinkedIn</a></li><li><a href="https://dribbble.com/">Dribbble</a></li><li><a href="https://www.behance.net/">Behance</a></li></ul></div>
+      <div><h4 data-i="ft4">Écrire</h4><ul><li>bonjour@selma-aurel.design</li><li data-i="ft5">Réponse sous 48 h</li></ul></div>
+    </div>
+    <div class="copy"><span>© 2026 Selma Aurel</span><a href="#top" data-i="ft6">Retour en haut ↑</a></div>
+  </div>
+</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+document.documentElement.classList.add('js');
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- textes FR / EN ---------- */
+const EN={nav1:'About',nav2:'Work',nav3:'Process',nav4:'Contact',cta:'Get in touch',
+h1a:"Hi, I'm Selma Aurel",h1b:'UI/UX<br>Designer',h1c:'Good design goes unnoticed.',h1d:'I turn complex journeys into clear, useful interfaces that feel good to use.',
+h2a:'Behind every screen',h2b:'Shaping experiences that make life simpler',h2c:'Research, structure, detail: every pixel answers a real user need.',
+h3a:'How I work',h3b:'From chaos<br>to clarity',h3c:'Like this dust of light, scattered ideas find their shape.',h3d:'See the work',
+s1:'User research',s2:'Interface design',s3:'Design systems',s4:'Prototyping',scroll:'Scroll',
+a0:'About',a1:'I design calm interfaces for ambitious products.',a2:'For nine years I have helped <b>startups and major brands</b> go from idea to shipped product: user interviews, information architecture, interfaces and design systems.',a3:'I work hand in hand with product and engineering teams, so what is designed is exactly what ships.',
+w0:'Selected work',w1:'Recent projects',w2:'Sample projects and figures, to be replaced with yours.',
+n0:'In numbers',n1:'Products people use every day',n2:'years of experience',n3:'products shipped',n4:'users reached',n5:'average client rating',
+m0:'Process',m1:'Four stages, one thread',
+c0:'Contact',c1:'Ready to bring your product to life?',f1:'Your name',f2:'Your email',f3:'Project type',f4:'Estimated budget',f5:'Tell me about your project',f6:'Send request',
+o1:'Mobile app',o2:'Website or web platform',o3:'Design system',o4:'UX audit',
+ft1:'Independent UI/UX designer. Clear interfaces for ambitious products, from Algiers and everywhere else.',ft2:'Navigation',ft3:'Social',ft4:'Write',ft5:'Reply within 48 h',ft6:'Back to top ↑'};
+const FR={};$$('[data-i]').forEach(e=>{FR[e.dataset.i]??=e.innerHTML});
+
+const CATS=[['all','Tous','All'],['mobile','Mobile','Mobile'],['web','Web','Web'],['ds','Design system','Design system']];
+const PROJ=[
+ {k:'mobile',y:2026,n:'Lumen',fr:['Banque mobile','Une app bancaire qui rend le budget lisible en un coup d’œil.'],en:['Mobile banking','A banking app that makes budgets readable at a glance.'],h:[150,42]},
+ {k:'web',y:2025,n:'Verdure',fr:['E-commerce','Une boutique de plantes où l’on choisit selon sa lumière.'],en:['E-commerce','A plant shop where you choose by the light you have.'],h:[120,45]},
+ {k:'ds',y:2025,n:'Atlas',fr:['Design system SaaS','140 composants partagés par 6 équipes produit.'],en:['SaaS design system','140 components shared by 6 product teams.'],h:[165,38]},
+ {k:'mobile',y:2024,n:'Kiné+',fr:['Santé','Des exercices de rééducation guidés, suivis par le praticien.'],en:['Health','Guided rehab exercises, followed by the therapist.'],h:[135,40]},
+ {k:'web',y:2024,n:'Nomad Desk',fr:['Tableau de bord','Réserver et piloter 12 espaces de coworking.'],en:['Dashboard','Book and run 12 coworking spaces.'],h:[175,36]},
+ {k:'ds',y:2023,n:'Orfèvre',fr:['Maison de luxe','Une identité numérique pour une joaillerie centenaire.'],en:['Luxury house','A digital identity for a century-old jeweller.'],h:[155,44]}];
+const STEPS=[
+ {fr:['Comprendre','Entretiens, audit et données pour cerner le vrai problème.','1 à 2 semaines'],en:['Understand','Interviews, audit and data to frame the real problem.','1–2 weeks'],ic:'<circle cx="21" cy="21" r="11"/><path d="M29 29l10 10"/>'},
+ {fr:['Esquisser','Parcours, architecture et wireframes testés tôt.','1 à 3 semaines'],en:['Sketch','Journeys, architecture and wireframes tested early.','1–3 weeks'],ic:'<rect x="7" y="9" width="34" height="30" rx="4"/><path d="M7 18h34M18 18v21"/>'},
+ {fr:['Concevoir','Interfaces finales et design system documenté.','2 à 6 semaines'],en:['Design','Final interfaces and a documented design system.','2–6 weeks'],ic:'<circle cx="17" cy="17" r="8"/><rect x="26" y="9" width="15" height="15" rx="3"/><path d="M9 39l8-12 8 12z"/><rect x="28" y="28" width="11" height="11" rx="5.5"/>'},
+ {fr:['Valider','Tests utilisateurs, itérations et suivi de la livraison.','En continu'],en:['Validate','User tests, iterations and delivery follow-up.','Ongoing'],ic:'<circle cx="24" cy="24" r="16"/><path d="M16 24l6 6 11-12"/>'}];
+
+let lang='fr';
+const art=(p,i)=>{const[a,b]=p.h,g=`g${i}`,bg=`hsl(${a} ${b}% 14%)`,bg2=`hsl(${a} ${b}% 24%)`,c=`hsl(${a} ${b}% 62%)`,br='#c9a45c',ui='#efe7d6';
+ let body='';
+ if(p.k==='mobile'){const ph=(x,y,r)=>`<g transform="translate(${x} ${y}) rotate(${r})"><rect width="118" height="236" rx="20" fill="#0b1712" stroke="${br}" stroke-opacity=".5"/><rect x="8" y="8" width="102" height="220" rx="14" fill="${ui}"/><rect x="20" y="26" width="56" height="9" rx="4" fill="#1d2b25"/><rect x="20" y="46" width="78" height="62" rx="10" fill="${c}"/><circle cx="40" cy="77" r="14" fill="${ui}" opacity=".6"/>${[0,1,2,3].map(j=>`<rect x="20" y="${122+j*24}" width="78" height="16" rx="6" fill="#1d2b25" opacity="${.18+j*.05}"/>`).join('')}<rect x="38" y="214" width="42" height="4" rx="2" fill="#1d2b25" opacity=".4"/></g>`;body=ph(90,52,-8)+ph(196,30,6);}
+ else if(p.k==='web'){body=`<g transform="translate(40 46)"><rect width="320" height="214" rx="12" fill="${ui}"/><rect width="320" height="26" rx="12" fill="#14231d"/><circle cx="16" cy="13" r="4" fill="${br}"/><circle cx="30" cy="13" r="4" fill="${c}"/><rect x="18" y="44" width="120" height="14" rx="5" fill="#1d2b25"/><rect x="18" y="66" width="90" height="8" rx="4" fill="#1d2b25" opacity=".35"/><rect x="18" y="86" width="64" height="22" rx="11" fill="${c}"/><rect x="160" y="40" width="144" height="102" rx="10" fill="${c}" opacity=".85"/><circle cx="232" cy="91" r="30" fill="${ui}" opacity=".35"/>${[0,1,2,3].map(j=>`<rect x="${18+j*74}" y="156" width="64" height="44" rx="8" fill="#1d2b25" opacity="${.12+j*.05}"/>`).join('')}</g>`;}
+ else{body=`<g transform="translate(46 44)">${[0,1,2,3,4].map(j=>`<circle cx="${22+j*44}" cy="22" r="18" fill="hsl(${a} ${b}% ${20+j*12}%)" stroke="${br}" stroke-opacity=".4"/>`).join('')}<rect x="232" y="4" width="76" height="36" rx="18" fill="${br}"/><rect x="0" y="62" width="150" height="40" rx="10" fill="${ui}"/><rect x="12" y="78" width="80" height="8" rx="4" fill="#1d2b25" opacity=".4"/><rect x="162" y="62" width="146" height="40" rx="20" fill="${c}"/><rect x="0" y="116" width="308" height="96" rx="14" fill="${ui}"/><text x="18" y="176" font-family="Cormorant Garamond,serif" font-size="58" fill="#1d2b25">Aa</text><rect x="118" y="140" width="170" height="10" rx="5" fill="#1d2b25" opacity=".35"/><rect x="118" y="160" width="120" height="10" rx="5" fill="#1d2b25" opacity=".2"/><rect x="118" y="184" width="54" height="14" rx="7" fill="${c}"/></g>`;}
+ return `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${p.n}"><defs><radialGradient id="${g}" cx=".7" cy=".2" r="1"><stop offset="0" stop-color="${bg2}"/><stop offset="1" stop-color="${bg}"/></radialGradient></defs><rect width="400" height="300" fill="url(#${g})"/>${body}</svg>`;};
+
+let filt='all';
+const render=()=>{
+ $('#filters').innerHTML=CATS.map(c=>`<button type="button" data-k="${c[0]}" aria-pressed="${c[0]===filt}">${lang==='fr'?c[1]:c[2]}</button>`).join('');
+ $('#grid').innerHTML=PROJ.map((p,i)=>`<article class="card${filt!=='all'&&p.k!==filt?' hide':''}"><div class="art">${art(p,i)}</div><div class="meta"><div class="row"><span>${p[lang][0]}</span><span>${p.y}</span></div><h3>${p.n}</h3><p>${p[lang][1]}</p></div></article>`).join('');
+ $('#steps').innerHTML=STEPS.map(s=>`<div class="step rv"><svg viewBox="0 0 48 48" fill="none" stroke="#c9a45c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${s.ic}</svg><h3>${s[lang][0]}</h3><p>${s[lang][1]}</p><small>${s[lang][2]}</small></div>`).join('');
+ const w=lang==='fr'?['Recherche','<em>Interfaces</em>','Design system','<em>Prototypes</em>','Tests utilisateurs','<em>Accessibilité</em>']:['Research','<em>Interfaces</em>','Design systems','<em>Prototypes</em>','User testing','<em>Accessibility</em>'];
+ $('#mq').innerHTML=[...w,...w].map(x=>`<span>${x}</span><span style="color:#c9a45c">✦</span>`).join('');
+ watch();};
+$('#filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;filt=b.dataset.k;render();});
+
+const setLang=l=>{lang=l;document.documentElement.lang=l;
+ $$('[data-i]').forEach(e=>{const v=(l==='en'?EN:FR)[e.dataset.i];if(v!=null)e.innerHTML=v});
+ $('#lfr').setAttribute('aria-pressed',l==='fr');$('#len').setAttribute('aria-pressed',l==='en');
+ try{localStorage.setItem('aurel-lang',l)}catch(_){}
+ render();if(seen){countDone=false;counts()}};
+$('#lfr').onclick=()=>setLang('fr');$('#len').onclick=()=>setLang('en');
+
+/* ---------- apparitions ---------- */
+let io;
+function watch(){io?.disconnect();if(RM||!('IntersectionObserver'in window))return;
+ io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('off');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+ $$('.rv').forEach(el=>{if(el.getBoundingClientRect().top>innerHeight){el.classList.add('off');io.observe(el)}});}
+
+/* ---------- compteurs ---------- */
+let countDone=false,seen=false;
+function counts(){const fmt=(v,d)=>v.toLocaleString(lang==='fr'?'fr-FR':'en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+ $$('[data-n]').forEach(b=>{const t=+b.dataset.n,d=String(t).includes('.')?1:0,s=b.dataset.s||'';
+  if(RM||countDone){b.textContent=fmt(t,d)+s;return}
+  const t0=performance.now(),go=n=>{const k=Math.min(1,(n-t0)/1600),e=1-(1-k)**3;b.textContent=fmt(t*e,d)+s;if(k<1)requestAnimationFrame(go)};requestAnimationFrame(go)});countDone=true;}
+const statsIO=new IntersectionObserver(es=>{if(es[0].isIntersecting){seen=true;counts();statsIO.disconnect()}},{threshold:.4});
+statsIO.observe($('.nums'));$$('[data-n]').forEach(b=>b.textContent=b.dataset.n.replace('.',',')+(b.dataset.s||''));
+
+/* ---------- formulaire -> messagerie ---------- */
+const MAIL='bonjour@selma-aurel.design';
+$('#form').addEventListener('submit',e=>{e.preventDefault();
+ const msgs=lang==='fr'?['Indiquez votre nom.','Adresse e-mail invalide.','Décrivez votre projet en quelques mots.']:['Please enter your name.','Invalid email address.','Describe your project in a few words.'];
+ const fn=$('#fn'),fe=$('#fe'),fm=$('#fm');let ok=true;
+ [[fn,fn.value.trim().length>1,0],[fe,/^\S+@\S+\.\S+$/.test(fe.value),1],[fm,fm.value.trim().length>4,2]].forEach(([el,v,i])=>{$('#e-'+el.id).textContent=v?'':msgs[i];el.setAttribute('aria-invalid',!v);if(!v&&ok){el.focus();ok=false}});
+ if(!ok)return;
+ const sub=`${$('#ft').value} — ${fn.value.trim()}`,body=`${fm.value.trim()}\n\nBudget : ${$('#fb').value}\n${fn.value.trim()} <${fe.value.trim()}>`;
+ location.href=`mailto:${MAIL}?subject=${encodeURIComponent(sub)}&body=${encodeURIComponent(body)}`;
+ $('#status').textContent=lang==='fr'?`Votre messagerie va s'ouvrir. Si rien ne se passe, écrivez à ${MAIL}.`:`Your email app should open. If nothing happens, write to ${MAIL}.`;});
+
+/* ---------- héros : particules pilotées par le défilement ---------- */
+/* Pour remplacer par votre vidéo : découpez-la en images et listez leurs chemins dans FRAMES. */
+const FRAMES=[];
+const cv=$('#cv'),cx=cv.getContext('2d'),hero=$('#hero'),pans=$$('.pan');
+let W=0,H=0,dpr=1,target=0,prog=0,mx=0,my=0,tmx=0,tmy=0,running=true;
+const mob=innerWidth<600,N=mob?1100:2300;
+let s=7;const rnd=()=>(s=s*16807%2147483647)/2147483647;
+const P=[];
+for(let i=0;i<N;i++){
+ const yy=1-2*(i+.5)/N,rr=Math.sqrt(1-yy*yy),th=i*2.39996,R=.5;
+ const u=rnd()*6.283,v=rnd()*6.283,TR=.62,ta=.055+rnd()*.03;
+ P.push({d:[(rnd()-.5)*2.8,(rnd()-.5)*1.8,(rnd()-.5)*1.6],sp:[Math.cos(th)*rr*R,yy*R,Math.sin(th)*rr*R],
+  rg:[(TR+ta*Math.cos(v))*Math.cos(u),ta*Math.sin(v),(TR+ta*Math.cos(v))*Math.sin(u)],
+  sz:.6+rnd()**2*2.6,ph:rnd()*6.283,em:rnd()<.12});}
+const sprite=(c1,c2)=>{const c=document.createElement('canvas');c.width=c.height=48;const g=c.getContext('2d'),gr=g.createRadialGradient(24,24,0,24,24,24);gr.addColorStop(0,c1);gr.addColorStop(.25,c2);gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.fillRect(0,0,48,48);return c};
+const GOLD=sprite('rgba(255,240,205,1)','rgba(214,170,90,.55)'),EM=sprite('rgba(200,255,225,1)','rgba(42,165,122,.5)');
+const imgs=FRAMES.map(f=>{const im=new Image();im.src=f;return im});
+function size(){dpr=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0)}
+const ro=new ResizeObserver(size);ro.observe(cv);size();
+const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),ease=t=>t*t*(3-2*t);
+function onScroll(){const r=hero.getBoundingClientRect(),span=hero.offsetHeight-innerHeight;target=cl(-r.top/span);
+ const dh=document.documentElement;$('#bar').style.transform=`scaleX(${scrollY/(dh.scrollHeight-innerHeight)})`;
+ $('#nav').classList.toggle('solid',scrollY>innerHeight*.6&&r.bottom<innerHeight*1.05);
+ if(RM){prog=target;draw(0)}}
+addEventListener('scroll',onScroll,{passive:true});
+addEventListener('pointermove',e=>{tmx=e.clientX/innerWidth-.5;tmy=e.clientY/innerHeight-.5},{passive:true});
+function draw(t){
+ cx.clearRect(0,0,W,H);
+ pans.forEach(p=>{const c=+p.dataset.c,o=c===0?cl(1-prog*4.2):c===1?cl((prog-.78)*6):cl(1-Math.abs(prog-c)*5.2);p.style.opacity=o.toFixed(3);p.style.visibility=o<.02?'hidden':'visible';p.style.transform=`translateY(${(1-o)*24}px)`});
+ if(imgs.length){const im=imgs[Math.round(prog*(imgs.length-1))];if(im?.complete){const k=Math.max(W/im.width,H/im.height);cx.drawImage(im,(W-im.width*k)/2,(H-im.height*k)/2,im.width*k,im.height*k)}return}
+ const t1=ease(cl(prog/.42)),t2=ease(cl((prog-.5)/.38)),time=t/1000;
+ const ry=time*.14+prog*3.4+mx*.5,rx=.18+t2*.95+my*.25,cr=Math.cos(ry),sr=Math.sin(ry),cxr=Math.cos(rx),sxr=Math.sin(rx);
+ const ox=W<720?W*.5:W*(.64+.06*t2),oy=W<720?H*.36:H*.46,sc=Math.min(W*(W<720?.95:.62),H*.9)*.9*(1-.24*t2),f=2.4;
+ cx.globalCompositeOperation='lighter';
+ for(const p of P){
+  const dr=1-t1,wob=Math.sin(time*.6+p.ph)*.03*dr;
+  let x=p.d[0]+wob,y=p.d[1]+Math.cos(time*.5+p.ph)*.03*dr,z=p.d[2];
+  x+=(p.sp[0]-x)*t1;y+=(p.sp[1]-y)*t1;z+=(p.sp[2]-z)*t1;
+  x+=(p.rg[0]-x)*t2;y+=(p.rg[1]-y)*t2;z+=(p.rg[2]-z)*t2;
+  const x1=x*cr-z*sr,z1=x*sr+z*cr,y1=y*cxr-z1*sxr,z2=y*sxr+z1*cxr,k=f/(f+z2);
+  const px=ox+x1*sc*k,py=oy+y1*sc*k,sz=p.sz*k*(mob?5:6)*(1+.25*t2),a=cl((.35+.65*(1-z2)/1.6)*(.6+.4*Math.sin(time*2+p.ph)));
+  cx.globalAlpha=a;cx.drawImage(p.em?EM:GOLD,px-sz/2,py-sz/2,sz,sz);}
+ cx.globalAlpha=1;cx.globalCompositeOperation='source-over';}
+function loop(t){if(!running)return;prog+=(target-prog)*.08;mx+=(tmx-mx)*.05;my+=(tmy-my)*.05;draw(t);requestAnimationFrame(loop)}
+new IntersectionObserver(es=>{const v=es[0].isIntersecting;if(RM){draw(0);return}if(v&&!running){running=true;requestAnimationFrame(loop)}running=v},{threshold:0}).observe(hero);
+onScroll();if(RM)draw(0);else requestAnimationFrame(loop);
+
+/* ---------- curseur ---------- */
+const cur=$('#cur');
+if(matchMedia('(pointer:fine)').matches&&!RM){let x=-99,y=-99,X=-99,Y=-99;
+ addEventListener('pointermove',e=>{X=e.clientX;Y=e.clientY;cur.classList.toggle('big',!!e.target.closest('a,button,.card,select,input,textarea'))},{passive:true});
+ const mv=()=>{x+=(X-x)*.2;y+=(Y-y)*.2;cur.style.transform=`translate(${x}px,${y}px)`;requestAnimationFrame(mv)};mv();}
+else cur.remove();
+
+let saved='fr';try{saved=localStorage.getItem('aurel-lang')||'fr'}catch(_){}
+setLang(saved==='en'?'en':'fr');
+}
+</script>
+</body>
+</html>
